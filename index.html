@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seoul & Busan Family Trip | Dec 24-31</title>
+<style>
+  :root{
+    --navy:#1d2b4f;
+    --red:#c93a3a;
+    --cream:#faf6ee;
+    --sand:#f0e6d2;
+    --gold:#c9a24b;
+    --green:#4b7a5b;
+    --gray:#6b7280;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    background:var(--cream);
+    color:var(--navy);
+    line-height:1.55;
+  }
+  header{
+    background:linear-gradient(135deg,var(--navy),#0f1a33);
+    color:var(--white);
+    padding:48px 20px 40px;
+    text-align:center;
+  }
+  header h1{
+    margin:0 0 8px;
+    font-size:2.2rem;
+    letter-spacing:0.5px;
+  }
+  header p{
+    margin:4px 0;
+    color:#cfd8ee;
+    font-size:1.05rem;
+  }
+  .badge{
+    display:inline-block;
+    background:var(--red);
+    color:#fff;
+    padding:4px 14px;
+    border-radius:20px;
+    font-size:0.85rem;
+    margin-top:12px;
+    letter-spacing:0.5px;
+  }
+  .container{
+    max-width:900px;
+    margin:0 auto;
+    padding:0 20px 60px;
+  }
+  .flight-card{
+    background:var(--white);
+    border-radius:14px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.06);
+    margin-top:-28px;
+    padding:24px 26px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:space-between;
+  }
+  .flight-leg{
+    flex:1;
+    min-width:240px;
+  }
+  .flight-leg h3{
+    margin:0 0 8px;
+    font-size:0.95rem;
+    color:var(--red);
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
+  .flight-leg div.route{
+    font-weight:600;
+    font-size:1.05rem;
+    margin-bottom:4px;
+  }
+  .flight-leg div.time{
+    color:var(--gray);
+    font-size:0.92rem;
+  }
+  .weather-note{
+    background:var(--sand);
+    border-left:4px solid var(--gold);
+    border-radius:8px;
+    padding:16px 20px;
+    margin:28px 0;
+    font-size:0.95rem;
+  }
+  .weather-note strong{color:var(--navy);}
+  h2.section-title{
+    font-size:1.5rem;
+    margin:44px 0 18px;
+    color:var(--navy);
+    border-bottom:2px solid var(--sand);
+    padding-bottom:10px;
+  }
+  .day-card{
+    background:var(--white);
+    border-radius:14px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.05);
+    margin-bottom:22px;
+    overflow:hidden;
+  }
+  .day-head{
+    background:var(--navy);
+    color:#fff;
+    padding:14px 22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .day-head .date{
+    font-weight:700;
+    font-size:1.05rem;
+  }
+  .day-head .city-tag{
+    background:var(--red);
+    padding:3px 12px;
+    border-radius:14px;
+    font-size:0.8rem;
+    letter-spacing:0.5px;
+  }
+  .day-body{
+    padding:20px 22px 22px;
+  }
+  .day-title{
+    font-size:1.15rem;
+    font-weight:600;
+    margin:0 0 12px;
+    color:var(--navy);
+  }
+  .activity{
+    display:flex;
+    gap:12px;
+    margin-bottom:12px;
+    align-items:flex-start;
+  }
+  .icon{
+    flex:0 0 30px;
+    font-size:1.2rem;
+    text-align:center;
+    line-height:1.6;
+  }
+  .activity .text strong{display:block;font-size:0.98rem;}
+  .place-link{
+    color:var(--navy);
+    text-decoration:none;
+    border-bottom:1px dashed var(--gold);
+  }
+  .place-link:hover{color:var(--red);border-bottom-color:var(--red);}
+  .place-link::after{
+    content:" 📍";
+    font-size:0.8rem;
+  }
+  .activity .text span{color:var(--gray);font-size:0.9rem;}
+  .tags{
+    margin-top:10px;
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+  .tag{
+    font-size:0.72rem;
+    padding:3px 10px;
+    border-radius:12px;
+    color:#fff;
+    letter-spacing:0.3px;
+  }
+  .tag.food{background:var(--red);}
+  .tag.shop{background:var(--gold);}
+  .tag.culture{background:var(--navy);}
+  .tag.nature{background:var(--green);}
+  footer{
+    text-align:center;
+    padding:30px 20px 50px;
+    color:var(--gray);
+    font-size:0.85rem;
+  }
+  .legend{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin:20px 0 0;
+  }
+  .legend span{
+    font-size:0.85rem;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    color:var(--navy);
+  }
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+  .weather-live{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    margin:20px 0 0;
+  }
+  .weather-card{
+    flex:1;
+    min-width:220px;
+    background:var(--white);
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.05);
+    padding:18px 20px;
+  }
+  .weather-card h4{
+    margin:0 0 6px;
+    font-size:0.95rem;
+    color:var(--navy);
+  }
+  .weather-card .temp{
+    font-size:1.8rem;
+    font-weight:700;
+    color:var(--red);
+  }
+  .weather-card .meta{
+    font-size:0.8rem;
+    color:var(--gray);
+    margin-top:4px;
+  }
+  .weather-live-note{
+    font-size:0.8rem;
+    color:var(--gray);
+    margin-top:10px;
+  }
+  .spot-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+    gap:16px;
+  }
+  .spot-card{
+    background:var(--white);
+    border-radius:14px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.05);
+    padding:18px 20px;
+  }
+  .spot-card .spot-title{
+    font-weight:700;
+    font-size:1.02rem;
+    color:var(--navy);
+    margin-bottom:6px;
+  }
+  .spot-card .spot-nav{
+    font-size:0.82rem;
+    color:var(--gray);
+    margin-bottom:8px;
+  }
+  .spot-card .spot-desc{
+    font-size:0.9rem;
+    color:var(--navy);
+  }
+  .mini-route{
+    background:var(--sand);
+    border-radius:12px;
+    padding:16px 20px;
+    margin-bottom:20px;
+    font-size:0.92rem;
+  }
+  .mini-route strong{display:block;margin-bottom:6px;color:var(--navy);}
+  .route-strip{
+    display:flex;
+    align-items:flex-start;
+    overflow-x:auto;
+    gap:2px;
+    padding:12px 4px 16px;
+    margin-bottom:6px;
+    border-bottom:1px dashed var(--sand);
+  }
+  .route-step{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    min-width:76px;
+    max-width:88px;
+    text-align:center;
+    flex:0 0 auto;
+  }
+  .route-num{
+    width:26px;
+    height:26px;
+    border-radius:50%;
+    background:var(--red);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:0.8rem;
+    flex:0 0 auto;
+  }
+  .route-label{
+    font-size:0.7rem;
+    margin-top:5px;
+    color:var(--navy);
+    line-height:1.25;
+  }
+  .route-arrow{
+    color:var(--navy);
+    font-size:0.68rem;
+    align-self:flex-start;
+    margin:6px 3px 0;
+    flex:0 0 auto;
+    text-align:center;
+    line-height:1.3;
+    white-space:nowrap;
+    min-width:44px;
+  }
+  .route-arrow b{display:block;font-size:0.8rem;}
+  .day-rec{
+    display:inline-block;
+    margin-top:8px;
+    font-size:0.78rem;
+    font-weight:600;
+    color:var(--white);
+    background:var(--green);
+    padding:3px 10px;
+    border-radius:10px;
+  }
+  /* Sidebar nav */
+  .sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:210px;
+    height:100vh;
+    overflow-y:auto;
+    background:var(--navy);
+    padding:24px 0;
+    z-index:100;
+  }
+  .sidebar .side-title{
+    color:#9fb0d6;
+    font-size:0.75rem;
+    text-transform:uppercase;
+    letter-spacing:0.8px;
+    padding:0 20px;
+    margin-bottom:10px;
+  }
+  .sidebar a{
+    display:block;
+    color:#dfe6f5;
+    text-decoration:none;
+    font-size:0.88rem;
+    padding:9px 20px;
+    border-left:3px solid transparent;
+    transition:background 0.15s, border-color 0.15s;
+  }
+  .sidebar a:hover{background:rgba(255,255,255,0.06);}
+  .sidebar a.active{
+    background:rgba(255,255,255,0.1);
+    border-left-color:var(--gold);
+    color:#fff;
+    font-weight:600;
+  }
+  .sidebar .side-sep{
+    height:1px;
+    background:rgba(255,255,255,0.12);
+    margin:14px 20px;
+  }
+  .main-area{
+    margin-left:210px;
+  }
+  @media (max-width:760px){
+    .sidebar{
+      position:static;
+      width:100%;
+      height:auto;
+      display:flex;
+      overflow-x:auto;
+      padding:10px 0;
+      white-space:nowrap;
+    }
+    .sidebar .side-title{display:none;}
+    .sidebar .side-sep{display:none;}
+    .sidebar a{
+      padding:8px 14px;
+      border-left:none;
+      border-bottom:3px solid transparent;
+      flex:0 0 auto;
+    }
+    .sidebar a.active{border-left-color:transparent;border-bottom-color:var(--gold);}
+    .main-area{margin-left:0;}
+  }
+  @media (max-width:600px){
+    header h1{font-size:1.6rem;}
+    .flight-card{margin-top:-18px;padding:18px;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="sidebar" id="sidebar">
+  <div class="side-title">行程 Itinerary</div>
+  <a href="#overview" data-target="overview">✈️ 概览 Overview</a>
+  <a href="#day-1" data-target="day-1">Day 1 · 12/24 抵达</a>
+  <a href="#day-2" data-target="day-2">Day 2 · 12/25 首尔</a>
+  <a href="#day-3" data-target="day-3">Day 3 · 12/26 滑雪</a>
+  <a href="#day-4" data-target="day-4">Day 4 · 12/27 首尔</a>
+  <a href="#day-5" data-target="day-5">Day 5 · 12/28 →釜山</a>
+  <a href="#day-6" data-target="day-6">Day 6 · 12/29 釜山</a>
+  <a href="#day-7" data-target="day-7">Day 7 · 12/30 →首尔</a>
+  <a href="#day-8" data-target="day-8">Day 8 · 12/31 返程</a>
+  <div class="side-sep"></div>
+  <a href="#photo-spots" data-target="photo-spots">📸 拍照打卡点</a>
+  <a href="#busan-stay" data-target="busan-stay">🏨 釜山住宿</a>
+  <a href="#shopping-list" data-target="shopping-list">💰 购物清单/退税</a>
+</nav>
+
+<div class="main-area">
+
+<header>
+  <h1>🇰🇷 Seoul & Busan Family Trip</h1>
+  <p>December 24 – 31, 2026 · Penang → Singapore → Seoul → Busan → Singapore → Penang</p>
+  <div class="badge">Food · Shopping · Culture · Nature</div>
+</header>
+
+<div class="container">
+
+  <div id="overview"></div>
+  <div class="flight-card">
+    <div class="flight-leg">
+      <h3>Outbound · Dec 24</h3>
+      <div class="route">Penang → Singapore</div>
+      <div class="time">Depart 10:10 AM → Arrive 11:35 AM</div>
+      <div class="route" style="margin-top:10px;">Singapore → Seoul (ICN)</div>
+      <div class="time">Depart 2:35 PM → Arrive 10:00 PM</div>
+    </div>
+    <div class="flight-leg">
+      <h3>Return · Dec 31</h3>
+      <div class="route">Seoul (ICN) → Singapore</div>
+      <div class="time">Depart 8:50 AM → Arrive 2:25 PM</div>
+      <div class="route" style="margin-top:10px;">Singapore → Penang</div>
+      <div class="time">Depart 7:00 PM → Arrive 8:25 PM</div>
+    </div>
+  </div>
+
+  <div class="weather-note">
+    <strong>Weather &amp; route logic:</strong> Seoul averages a high of about 4°C and a low of −3°C in late December, with light snow possible on roughly 7 days of the month — most scenic around palaces, hanok villages, and nature spots like Nami Island. Busan is noticeably milder (highs near 9–10°C) and rarely snows, making it the more comfortable base for beach walks and outdoor markets later in the trip. The route below front-loads Seoul's cold-weather/snow scenery, then shifts south to Busan's gentler coastal climate for the back half.
+  </div>
+
+  <div class="weather-live">
+    <div class="weather-card">
+      <h4>🌤️ Seoul — right now</h4>
+      <div class="temp" id="seoul-temp">Loading…</div>
+      <div class="meta" id="seoul-meta"></div>
+    </div>
+    <div class="weather-card">
+      <h4>🌤️ Busan — right now</h4>
+      <div class="temp" id="busan-temp">Loading…</div>
+      <div class="meta" id="busan-meta"></div>
+    </div>
+  </div>
+  <div class="weather-live-note">Live conditions pulled fresh each time this page is opened (Open-Meteo). Since today isn't December yet, this reflects current weather, not a Dec 24–31 forecast — reliable day-specific forecasts only appear about 10–14 days out, so reopen this page closer to the trip for that.</div>
+
+  <div class="legend">
+    <span><span class="dot" style="background:var(--red);"></span>Food</span>
+    <span><span class="dot" style="background:var(--gold);"></span>Shopping</span>
+    <span><span class="dot" style="background:var(--navy);"></span>Culture</span>
+    <span><span class="dot" style="background:var(--green);"></span>Nature</span>
+  </div>
+
+  <h2 class="section-title">Day by Day</h2>
+
+  <!-- DAY 1 -->
+  <div class="day-card" id="day-1">
+    <div class="day-head">
+      <span class="date">Day 1 · Thu, Dec 24</span>
+      <span class="city-tag">Arrival — Seoul</span>
+    </div>
+    <div class="day-body">
+      <div class="day-title">Travel day: Penang → Singapore → Seoul</div>
+      <div class="route-strip">
+        <div class="route-step"><div class="route-num">1</div><div class="route-label">仁川机场 ICN</div></div>
+        <div class="route-arrow">🚕 打车<b>~50分</b></div>
+        <div class="route-step"><div class="route-num">2</div><div class="route-label">酒店 Myeongdong/Hongdae</div></div>
+        <div class="route-arrow">🚶 走路<b>~5分</b></div>
+        <div class="route-step"><div class="route-num">3</div><div class="route-label">宵夜</div></div>
+      </div>
+      <div class="activity"><div class="icon">✈️</div><div class="text"><strong>Fly to Incheon (ICN)</strong><span>Depart Penang 10:10 AM, transit Singapore, land Seoul 10:00 PM</span></div></div>
+      <div class="activity"><div class="icon">🏨</div><div class="text"><strong>Check into hotel</strong><span>Recommend <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Myeongdong+Seoul" target="_blank" rel="noopener">Myeongdong</a> or <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Hongdae+Seoul" target="_blank" rel="noopener">Hongdae</a> — central, easy metro access to both palaces and nightlife</span></div></div>
+      <div class="activity"><div class="icon">🍜</div><div class="text"><strong>Late-night snack</strong><span>Convenience-store ramyeon or a 24-hr gukbap house near the hotel</span></div></div>
+      <div class="tags"><span class="tag food">Food</span></div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-card" id="day-2">
+    <div class="day-head">
+      <span class="date">Day 2 · Fri, Dec 25</span>
+      <span class="city-tag">Seoul</span>
+    </div>
+    <div class="day-body">
+      <div class="day-title">Palace culture + Myeongdong Christmas lights</div>
+      <div class="route-strip">
+        <div class="route-step"><div class="route-num">1</div><div class="route-label">景福宫</div></div>
+        <div class="route-arrow">🚶 走路<b>~5分</b></div>
+        <div class="route-step"><div class="route-num">2</div><div class="route-label">土俗村参鸡汤</div></div>
+        <div class="route-arrow">🚕 打车<b>~10分</b></div>
+        <div class="route-step"><div class="route-num">3</div><div class="route-label">仁王山便利店</div></div>
+        <div class="route-arrow">🚕 打车<b>~10分</b></div>
+        <div class="route-step"><div class="route-num">4</div><div class="route-label">MLB小格洞</div></div>
+        <div class="route-arrow">🚇 3号线<br>안국(安国)站<b>~8分</b></div>
+        <div class="route-step"><div class="route-num">5</div><div class="route-label">北村韩屋村</div></div>
+        <div class="route-arrow">🚶 走路<b>~5分</b></div>
+        <div class="route-step"><div class="route-num">6</div><div class="route-label">仁寺洞</div></div>
+        <div class="route-arrow">🚇 4号线<br>명동(明洞)站<b>~15分</b></div>
+        <div class="route-step"><div class="route-num">7</div><div class="route-label">明洞夜景</div></div>
+      </div>
+      <div style="margin:-4px 0 14px;"><a class="place-link" href="https://www.google.com/maps/dir/?api=1&origin=Gyeongbokgung+Palace&destination=Myeongdong+Seoul&waypoints=Tosokchon+Samgyetang+Seoul%7C%EC%84%9C%EC%9A%B8+%EC%A2%85%EB%A1%9C%EA%B5%AC+%EC%9D%B8%EC%99%95%EC%82%B0%EA%B8%B8+29%7C122-3+Sogyeok-dong+Jongno+District+Seoul%7CBukchon+Hanok+Village%7CInsadong+Seoul&travelmode=walking" target="_blank" rel="noopener" style="font-size:0.85rem;">🗺️ 在 Google Maps 查看今天完整路线（1→7）</a></div>
+      <div class="activity"><div class="icon">🏯</div><div class="text"><strong>① <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Gyeongbokgung+Palace" target="_blank" rel="noopener">Gyeongbokgung Palace</a></strong><span>Main palace, changing-of-the-guard ceremony — magical if there's a light dusting of snow</span></div></div>
+      <div class="activity"><div class="icon">🍲</div><div class="text"><strong>② Lunch: <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Tosokchon+Samgyetang+Seoul" target="_blank" rel="noopener">Tosokchon Samgyetang</a></strong><span>Famous ginseng chicken soup right by the palace's west gate — warming comfort food for winter</span></div></div>
+      <div class="activity"><div class="icon">🏔️</div><div class="text"><strong>③ 仁王山浪漫便利店 · <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8+%EC%A2%85%EB%A1%9C%EA%B5%AC+%EC%9D%B8%EC%99%95%EC%82%B0%EA%B8%B8+29" target="_blank" rel="noopener">서울 종로구 인왕산길 29</a></strong><span>首尔也有自己的浪漫山下便利店打卡点，从土俗村这一带顺路过去</span></div></div>
+      <div class="activity"><div class="icon">🧢</div><div class="text"><strong>④ MLB · <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=122-3+Sogyeok-dong+Jongno+District+Seoul" target="_blank" rel="noopener">122-3 Sogyeok-dong, Jongno District</a></strong><span>韩国人气街头品牌 MLB 的概念店，就在小格洞（소격동），从景福宫北侧顺路走过去；主打棒球帽、卫衣、休闲鞋，适合顺路逛一逛买伴手礼</span></div></div>
+      <div class="activity"><div class="icon">🏘️</div><div class="text"><strong>⑤ <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Bukchon+Hanok+Village" target="_blank" rel="noopener">Bukchon Hanok Village</a></strong><span>Traditional hanok streets, just northeast of the palace</span></div></div>
+      <div class="activity"><div class="icon">🎨</div><div class="text"><strong>⑥ <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Insadong+Seoul" target="_blank" rel="noopener">Insadong</a></strong><span>Traditional crafts, tea houses, calligraphy shops — on the way down from Bukchon, good family-friendly browsing and gifts</span></div></div>
+      <div class="activity"><div class="icon">🎄</div><div class="text"><strong>⑦ <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Myeongdong+Seoul" target="_blank" rel="noopener">Myeongdong</a> evening</strong><span>地铁南下一站，Christmas tree &amp; illuminations, street food stalls, cosmetics and fashion shopping</span></div></div>
+      <div class="tags"><span class="tag culture">Culture</span><span class="tag food">Food</span><span class="tag shop">Shopping</span></div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-card" id="day-3">
+    <div class="day-head">
+      <span class="date">Day 3 · Sat, Dec 26</span>
+      <span class="city-tag">Seoul</span>
+    </div>
+    <div class="day-body">
+      <div class="day-title">Vivaldi Park Ski World — snow day in Gangwon-do</div>
+      <div class="route-strip">
+        <div class="route-step"><div class="route-num">1</div><div class="route-label">Vivaldi滑雪场</div></div>
+        <div class="route-arrow">🚶 走路<b>~5分</b></div>
+        <div class="route-step"><div class="route-num">2</div><div class="route-label">午餐</div></div>
+        <div class="route-arrow">🚗 包车/大巴<br>返首尔<b>~1.5-2h</b></div>
+        <div class="route-step"><div class="route-num">3</div><div class="route-label">社长家鸡</div></div>
+        <div class="route-arrow">🚶 走路<b>~5分</b></div>
+        <div class="route-step"><div class="route-num">4</div><div class="route-label">DDP</div></div>
+        <div class="route-arrow">🚶 走路<b>~5分</b></div>
+        <div class="route-step"><div class="route-num">5</div><div class="route-label">Mimiline</div></div>
+      </div>
+      <div style="margin:-4px 0 14px;"><a class="place-link" href="https://www.google.com/maps/dir/?api=1&origin=Vivaldi+Park+Ski+World+Hongcheon&destination=Mimiline+Dongdaemun+Seoul&waypoints=%EC%82%AC%EC%9E%A5%EB%8B%98%EB%84%A4%EB%8B%AD%ED%95%9C%EB%A7%88%EB%A6%AC+%EB%8F%99%EB%8C%80%EB%AC%B8%7CDongdaemun+Design+Plaza+Seoul&travelmode=driving" target="_blank" rel="noopener" style="font-size:0.85rem;">🗺️ 在 Google Maps 查看今天完整路线（1→5）</a></div>
+      <div class="activity"><div class="icon">⛷️</div><div class="text"><strong>① <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Vivaldi+Park+Ski+World+Hongcheon" target="_blank" rel="noopener">Vivaldi Park Ski World</a></strong><span>~1.5–2 hr from Seoul in Hongcheon, Gangwon-do; beginner slopes, snow tubing/sledding, and ski-school rentals make it easy for a family group to enjoy real snow even if Seoul itself stays dry</span></div></div>
+      <div class="activity"><div class="icon">🍲</div><div class="text"><strong>② Lunch on-site or nearby</strong><span>Resort food court, or try dak-galbi in Hongcheon/Chuncheon on the way — the region's specialty</span></div></div>
+      <div class="activity"><div class="icon">🍗</div><div class="text"><strong>③ Dinner: 社长家鸡 · <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=%EC%82%AC%EC%9E%A5%EB%8B%98%EB%84%A4%EB%8B%AD%ED%95%9C%EB%A7%88%EB%A6%AC+%EB%8F%99%EB%8C%80%EB%AC%B8" target="_blank" rel="noopener">사장님네닭한마리 (동대문 닭한마리골목)</a></strong><span>整只鸡炖煮的清汤火锅（닭한마리）,汤头清爽甘甜,配上冬粉、年糕、马铃薯，蘸辣醋酱汁一起吃；从滑雪场回来后暖胃正好，位于东大门닭한마리골목，是当地几十年老字号聚集地，很受一家人围炉的欢迎</span></div></div>
+      <div class="activity"><div class="icon">🛍️</div><div class="text"><strong>④ Evening: <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Dongdaemun+Design+Plaza+Seoul" target="_blank" rel="noopener">Dongdaemun Design Plaza</a></strong><span>Architecture + late-night shopping market (many stores open past midnight)</span></div></div>
+      <div class="activity"><div class="icon">💍</div><div class="text"><strong>⑤ <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Mimiline+Dongdaemun+Seoul" target="_blank" rel="noopener">Mimiline (미미린)</a></strong><span>东大门批发圣地，全球最大的饰品批发商场之一，耳环、项链、发饰、手机壳、香水、K-pop周边应有尽有，价格比零售店便宜很多；营业到凌晨5点，逛完DDP接着来刚刚好，满1.5万韩元还可现场退税</span></div></div>
+      <div class="tags"><span class="tag nature">Nature</span><span class="tag food">Food</span><span class="tag shop">Shopping</span></div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day-card" id="day-4">
+    <div class="day-head">
+      <span class="date">Day 4 · Sun, Dec 27</span>
+      <span class="city-tag">Seoul</span>
+    </div>
+    <div class="day-body">
+      <div class="day-title">Markets, views, and youth culture</div>
+      <div class="route-strip">
+        <div class="route-step"><div class="route-num">1</div><div class="route-label">广藏市场</div></div>
+        <div class="route-arrow">🚇 4号线转<br>缆车<b>~30分</b></div>
+        <div class="route-step"><div class="route-num">2</div><div class="route-label">南山塔</div></div>
+        <div class="route-arrow">🚕 打车<b>~15分</b></div>
+        <div class="route-step"><div class="route-num">3</div><div class="route-label">梨泰院日落</div></div>
+        <div class="route-arrow">🚇 6号线<br>홍대입구站<b>~30分</b></div>
+        <div class="route-step"><div class="route-num">4</div><div class="route-label">弘大</div></div>
+        <div class="route-arrow">🚇 6号线<br>망원(望远)站<b>~10分</b></div>
+        <div class="route-step"><div class="route-num">5</div><div class="route-label">望远市场</div></div>
+        <div class="route-arrow">🚶 走路<b>~10分</b></div>
+        <div class="route-step"><div class="route-num">6</div><div class="route-label">弘益酱蟹</div></div>
+        <div class="route-arrow">🚶 走路<b>~5分</b></div>
+        <div class="route-step"><div class="route-num">7</div><div class="route-label">Ilpyeon烤肉晚餐</div></div>
+      </div>
+      <div style="margin:-4px 0 14px;"><a class="place-link" href="https://www.google.com/maps/dir/?api=1&origin=Gwangjang+Market+Seoul&destination=%EC%9D%BC%ED%8E%B8%EB%93%B1%EC%8B%AC+%ED%99%8D%EB%8C%80&waypoints=N+Seoul+Tower+Namsan%7CUrban+Cliff+Itaewon+Seoul%7CHongdae+Seoul%7CMangwon+Market+Seoul%7C%ED%99%8D%EC%9D%B5%EC%9E%A5%EA%B2%8C%EC%9E%A5+%ED%99%8D%EB%8C%80&travelmode=transit" target="_blank" rel="noopener" style="font-size:0.85rem;">🗺️ 在 Google Maps 查看今天完整路线（1→7）</a></div>
+      <div class="activity"><div class="icon">🥟</div><div class="text"><strong>① <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Gwangjang+Market+Seoul" target="_blank" rel="noopener">Gwangjang Market</a></strong><span>早上先来这里当早午餐：bindaetteok (mung bean pancake), mayak gimbap, tteokbokki</span></div></div>
+      <div class="activity"><div class="icon">🗼</div><div class="text"><strong>② <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=N+Seoul+Tower+Namsan" target="_blank" rel="noopener">Namsan (N Seoul) Tower</a></strong><span>Cable car up, city skyline views — striking if snow-dusted</span></div></div>
+      <div class="activity"><div class="icon">🌆</div><div class="text"><strong>③ 梨泰院 · <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Urban+Cliff+Itaewon+Seoul" target="_blank" rel="noopener">Urban Cliff 咖啡厅</a></strong><span>南山塔下来就是梨泰院，正好赶上日落，是最浪漫的拍照点；如果时间紧，可以只留20-30分钟拍照打卡</span></div></div>
+      <div class="activity"><div class="icon">🛍️</div><div class="text"><strong>④ <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Hongdae+Seoul" target="_blank" rel="noopener">Hongdae</a></strong><span>从梨泰院过桥往西北走：street performances, indie fashion, K-pop/beauty shopping, lively cafés</span></div></div>
+      <div class="activity"><div class="icon">🏮</div><div class="text"><strong>⑤ <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Mangwon+Market+Seoul" target="_blank" rel="noopener">Mangwon Market (망원시장)</a></strong><span>平价 pasar malam 风格的传统市场,离弘大很近；摊位小吃便宜又道地,推荐辣炒年糕、韩式煎饼、烤肉串、手工果汁,很适合一家人边走边吃,比游客区更接地气、价格也更亲民</span></div></div>
+      <div class="activity"><div class="icon">🦀</div><div class="text"><strong>⑥ 傍晚小吃：酱蟹 · <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=%ED%99%8D%EC%9D%B5%EC%9E%A5%EA%B2%8C%EC%9E%A5+%ED%99%8D%EB%8C%80" target="_blank" rel="noopener">弘益酱蟹 (Hongik Ganjang Gejang)</a></strong><span>홍대의 간장게장 맛집 — 生蟹用酱油腌制入味,鲜甜咸香、蟹黄浓郁,配白饭一起吃有"偷饭贼"（밥도둑）之称,是韩国传统下饭菜代表；也有辣味的양념게장版本可选,適合怕重口味的家庭成员</span></div></div>
+      <div class="activity"><div class="icon">🥩</div><div class="text"><strong>Dinner: <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=%EC%9D%BC%ED%8E%B8%EB%93%B1%EC%8B%AC+%ED%99%8D%EB%8C%80" target="_blank" rel="noopener">Ilpyeon Deungsim (일편등심)</a>, Hongdae main branch</strong><span>Premium Hanwoo Korean BBQ — top-grade beef aged 21 days, grilled tableside by staff; private rooms suit a family group</span></div></div>
+      <div class="tags"><span class="tag food">Food</span><span class="tag culture">Culture</span><span class="tag shop">Shopping</span></div>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day-card" id="day-5">
+    <div class="day-head">
+      <span class="date">Day 5 · Mon, Dec 28</span>
+      <span class="city-tag">Seoul → Busan</span>
+    </div>
+    <div class="day-body">
+      <div class="day-title">KTX to Busan + Haeundae lights</div>
+      <div class="route-strip">
+        <div class="route-step"><div class="route-num">1</div><div class="route-label">KTX抵达釜山</div></div>
+        <div class="route-arrow">🚇 1号转2号线<br>해운대站<b>~40分</b></div>
+        <div class="route-step"><div class="route-num">2</div><div class="route-label">海云台海滩</div></div>
+        <div class="route-arrow">🚶 走路<b>~15分</b></div>
+        <div class="route-step"><div class="route-num">3</div><div class="route-label">胶囊小火车</div></div>
+        <div class="route-arrow">🚕 打车<b>~10分</b></div>
+        <div class="route-step"><div class="route-num">4</div><div class="route-label">Liberta咖啡</div></div>
+        <div class="route-arrow">🚕 打车<b>~15分</b></div>
+        <div class="route-step"><div class="route-num">5</div><div class="route-label">广安里日落</div></div>
+        <div class="route-arrow">🚶 走路<b>~5分</b></div>
+        <div class="route-step"><div class="route-num">6</div><div class="route-label">海鲜晚餐</div></div>
+      </div>
+      <div style="margin:-4px 0 14px;"><a class="place-link" href="https://www.google.com/maps/dir/?api=1&origin=Haeundae+Beach+Busan&destination=Gwangalli+Beach+Busan&waypoints=Haeundae+Blueline+Park+Sky+Capsule%7CLiberta+Busan+cafe+sea+view&travelmode=transit" target="_blank" rel="noopener" style="font-size:0.85rem;">🗺️ 在 Google Maps 查看今天完整路线（2→5）</a></div>
+      <div class="activity"><div class="icon">🚄</div><div class="text"><strong>① KTX high-speed train to Busan</strong><span>~2h15m from Seoul Station; book morning departure to arrive by early afternoon</span></div></div>
+      <div class="activity"><div class="icon">🏖️</div><div class="text"><strong>② <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Haeundae+Beach+Busan" target="_blank" rel="noopener">Haeundae Beach</a> &amp; Light Festival</strong><span>Winter light installations along the beach and Gunam-ro — free, family-friendly, and much milder than Seoul</span></div></div>
+      <div class="activity"><div class="icon">🚠</div><div class="text"><strong>③ <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Haeundae+Blueline+Park+Sky+Capsule" target="_blank" rel="noopener">海云台蓝线公园 胶囊小火车</a></strong><span>沿米浦-青沙浦海岸线行驶的透明胶囊小火车，一路都是海景，很适合拍照，建议提前在官网/App订票避免排队</span></div></div>
+      <div class="activity"><div class="icon">☕</div><div class="text"><strong>④ <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Liberta+Busan+cafe+sea+view" target="_blank" rel="noopener">Liberta 海景咖啡厅</a></strong><span>坐拥无敌海景的窗景咖啡厅，拍照氛围感很足，适合坐下来歇脚喝杯咖啡</span></div></div>
+      <div class="activity"><div class="icon">🌇</div><div class="text"><strong>⑤ <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Gwangalli+Beach+Busan" target="_blank" rel="noopener">广安里 Gwangalli</a></strong><span>下午过去刚好赶上日落，天气好的话很出片；晚上广安里海边常有烟花，很适合饭后散步</span></div></div>
+      <div class="activity"><div class="icon">🦐</div><div class="text"><strong>⑥ Dinner: Busan seafood</strong><span>Grilled shellfish or hoe (raw fish) at a Haeundae seafood restaurant</span></div></div>
+      <div class="tags"><span class="tag nature">Nature</span><span class="tag culture">Culture</span><span class="tag food">Food</span></div>
+    </div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day-card" id="day-6">
+    <div class="day-head">
+      <span class="date">Day 6 · Tue, Dec 29</span>
+      <span class="city-tag">Busan</span>
+    </div>
+    <div class="day-body">
+      <div class="day-title">Colorful villages and coastal cliffs（拍照打卡满满，建议包车/打车衔接）</div>
+      <div class="route-strip">
+        <div class="route-step"><div class="route-num">1</div><div class="route-label">甘川文化村</div></div>
+        <div class="route-arrow">🚕 打车<b>~15分</b></div>
+        <div class="route-step"><div class="route-num">2</div><div class="route-label">松岛海边</div></div>
+        <div class="route-arrow">🚶 走路<b>~5分</b></div>
+        <div class="route-step"><div class="route-num">3</div><div class="route-label">Avant Garde Cafe</div></div>
+        <div class="route-arrow">🚶 走路<b>~5分</b></div>
+        <div class="route-step"><div class="route-num">4</div><div class="route-label">THRILL ON THE MUG</div></div>
+        <div class="route-arrow">🚕 打车<br>过桥<b>~15分</b></div>
+        <div class="route-step"><div class="route-num">5</div><div class="route-label">小镰仓</div></div>
+        <div class="route-arrow">🚕 打车<b>~10分</b></div>
+        <div class="route-step"><div class="route-num">6</div><div class="route-label">太宗台</div></div>
+        <div class="route-arrow">🚕 打车<br>过桥<b>~20分</b></div>
+        <div class="route-step"><div class="route-num">7</div><div class="route-label">BIFF广场</div></div>
+      </div>
+      <div style="margin:-4px 0 14px;"><a class="place-link" href="https://www.google.com/maps/dir/?api=1&origin=Gamcheon+Culture+Village+Busan&destination=BIFF+Square+Nampo-dong+Busan&waypoints=Songdo+Beach+Busan%7CAvant+Garde+Cafe+Busan%7CTHRILL+ON+THE+MUG+Busan%7CHuinnyeoul+Culture+Village+Busan%7CTaejongdae+Park+Busan&travelmode=driving" target="_blank" rel="noopener" style="font-size:0.85rem;">🗺️ 在 Google Maps 查看今天完整路线（1→7）</a></div>
+      <div class="activity"><div class="icon">🏘️</div><div class="text"><strong>① <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Gamcheon+Culture+Village+Busan" target="_blank" rel="noopener">Gamcheon Culture Village</a></strong><span>Colorful hillside houses, murals, and craft shops — quieter and great for photos in December</span></div></div>
+      <div class="activity"><div class="icon">🏖️</div><div class="text"><strong>② <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Songdo+Beach+Busan" target="_blank" rel="noopener">松岛海边</a></strong><span>甘川附近的海滩，可顺路走走；松岛缆车视天气（大风/台风天可能停运）决定要不要排</span></div></div>
+      <div class="activity"><div class="icon">☕</div><div class="text"><strong>③ <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Avant+Garde+Cafe+Busan" target="_blank" rel="noopener">Avant Garde Cafe</a></strong><span>松岛一带的出片咖啡店</span></div></div>
+      <div class="activity"><div class="icon">☕</div><div class="text"><strong>④ <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=THRILL+ON+THE+MUG+Busan" target="_blank" rel="noopener">THRILL ON THE MUG</a></strong><span>建议下午4点左右去，光线最好出片</span></div></div>
+      <div class="activity"><div class="icon">🏘️</div><div class="text"><strong>⑤ <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Huinnyeoul+Culture+Village+Busan" target="_blank" rel="noopener">흰여울문화마을（釜山小镰仓）</a></strong><span>过桥到影岛后第一站：因神似日本镰仓的海边小火车轨道景观而得名；建议上午11点左右或下午3点左右去，光线柔和，海面不反光，能完整拍出海水的蓝</span></div></div>
+      <div class="activity"><div class="icon">🌊</div><div class="text"><strong>⑥ <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Taejongdae+Park+Busan" target="_blank" rel="noopener">Taejongdae Park</a></strong><span>小镰仓沿海岸线继续往南，同在影岛上，无需再过桥：Coastal cliffs, lighthouse, and ocean views — Busan's best easy nature walk</span></div></div>
+      <div class="activity"><div class="icon">🎬</div><div class="text"><strong>⑦ <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=BIFF+Square+Nampo-dong+Busan" target="_blank" rel="noopener">BIFF Square &amp; Nampo-dong</a></strong><span>过桥回市区：Street food alley, cinema history walk, shopping streets in the evening</span></div></div>
+      <div class="activity"><div class="icon">🦅</div><div class="text"><strong>小tips</strong><span>去海边记得带虾条喂海鸥，这些海鸥很精，没吃的不理人😤</span></div></div>
+      <div class="tags"><span class="tag culture">Culture</span><span class="tag nature">Nature</span><span class="tag food">Food</span><span class="tag shop">Shopping</span></div>
+    </div>
+  </div>
+
+  <!-- DAY 7 -->
+  <div class="day-card" id="day-7">
+    <div class="day-head">
+      <span class="date">Day 7 · Wed, Dec 30</span>
+      <span class="city-tag">Busan → Seoul</span>
+    </div>
+    <div class="day-body">
+      <div class="day-title">Market breakfast, big shopping, back to Seoul</div>
+      <div class="route-strip">
+        <div class="route-step"><div class="route-num">1</div><div class="route-label">新世界Centum City</div></div>
+        <div class="route-arrow">🚇 2号转1号线<br>자갈치站<b>~30分</b></div>
+        <div class="route-step"><div class="route-num">2</div><div class="route-label">札嘎其市场</div></div>
+        <div class="route-arrow">🚶 走路<b>~10分</b></div>
+        <div class="route-step"><div class="route-num">3</div><div class="route-label">KTX→首尔</div></div>
+        <div class="route-arrow">🚕 打车<b>~15分</b></div>
+        <div class="route-step"><div class="route-num">4</div><div class="route-label">乐天塔+灯牌</div></div>
+        <div class="route-arrow">🚶 走路<b>~10分</b></div>
+        <div class="route-step"><div class="route-num">5</div><div class="route-label">告别晚餐</div></div>
+      </div>
+      <div style="margin:-4px 0 14px;"><a class="place-link" href="https://www.google.com/maps/dir/?api=1&origin=Shinsegae+Centum+City+Busan&destination=Jagalchi+Fish+Market+Busan&travelmode=transit" target="_blank" rel="noopener" style="font-size:0.85rem;">🗺️ 釜山段路线（1→2）</a> · <a class="place-link" href="https://www.google.com/maps/dir/?api=1&origin=%EC%95%84%EB%B2%A1+%EC%91%A4%EC%95%84+Avec+Soin+Seoul&destination=%EC%86%A1%ED%8C%8C%EB%8F%99+48-7+YES%EB%B9%8C%EB%94%A9&travelmode=transit" target="_blank" rel="noopener" style="font-size:0.85rem;">首尔段路线（4）</a></div>
+      <div class="activity"><div class="icon">🛍️</div><div class="text"><strong>① <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Shinsegae+Centum+City+Busan" target="_blank" rel="noopener">Shinsegae Centum City</a></strong><span>从西面酒店过去很方便，早上先逛：World's largest department store — indoor family shopping, ice rink, spa</span></div></div>
+      <div class="activity"><div class="icon">🐟</div><div class="text"><strong>② <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Jagalchi+Fish+Market+Busan" target="_blank" rel="noopener">Jagalchi Fish Market</a></strong><span>Korea's largest seafood market — fresh lunch straight off the boats，离釜山站很近，逛完直接去搭车</span></div></div>
+      <div class="activity"><div class="icon">🚄</div><div class="text"><strong>③ KTX back toward Seoul</strong><span>Take a late-afternoon train and stay near Incheon (ICN) or central Seoul overnight, ready for the early flight</span></div></div>
+      <div class="activity"><div class="icon">🗼</div><div class="text"><strong>④ 乐天塔 Lotte Tower + <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=%EC%86%A1%ED%8C%8C%EB%8F%99+48-7+YES%EB%B9%8C%EB%94%A9" target="_blank" rel="noopener">Seoul灯牌</a></strong><span>回到首尔后最后一晚，两个点都在松坡区，走路就能串起来：先去乐天塔旁的电线小巷拍照，再到YES BUILDING 6楼的灯牌咖啡厅看日落夜景，为旅程收个漂亮的尾</span></div></div>
+      <div class="activity"><div class="icon">🍖</div><div class="text"><strong>⑤ Farewell dinner</strong><span>Korean BBQ near your final hotel</span></div></div>
+      <div class="tags"><span class="tag food">Food</span><span class="tag shop">Shopping</span><span class="tag culture">Culture</span></div>
+    </div>
+  </div>
+
+  <!-- DAY 8 -->
+  <div class="day-card" id="day-8">
+    <div class="day-head">
+      <span class="date">Day 8 · Thu, Dec 31</span>
+      <span class="city-tag">Departure</span>
+    </div>
+    <div class="day-body">
+      <div class="day-title">Fly home: Seoul → Singapore → Penang</div>
+      <div class="route-strip">
+        <div class="route-step"><div class="route-num">1</div><div class="route-label">酒店</div></div>
+        <div class="route-arrow">🚕 打车<b>~50分</b></div>
+        <div class="route-step"><div class="route-num">2</div><div class="route-label">仁川机场 ICN</div></div>
+      </div>
+      <div class="activity"><div class="icon">⏰</div><div class="text"><strong>① Leave for ICN by ~6:00 AM</strong><span>凌晨时段地铁/机场铁道班次少，建议打车（~50分钟）；International check-in typically closes ~1 hr before departure</span></div></div>
+      <div class="activity"><div class="icon">✈️</div><div class="text"><strong>② Depart Incheon (ICN) 8:50 AM</strong><span>Arrive Singapore 2:25 PM · transit · depart Singapore 7:00 PM · arrive Penang 8:25 PM</span></div></div>
+    </div>
+  </div>
+
+  <div id="photo-spots"></div>
+  <h2 class="section-title">📸 拍照打卡点 Photo Spots</h2>
+
+  <div class="mini-route">
+    <strong>已按路线情况分配到上面的行程里，逻辑如下：</strong>
+    景福宫 / 北村韩屋村 / 明洞漫画村 → Day 2（同一带，顺路逛）<br>
+    梨泰院（就在南山脚下）→ Day 4，接在南山塔后面看日落<br>
+    乐天塔 + Seoul灯牌（同在松坡区）→ Day 7 傍晚，釜山回首尔的最后一晚<br>
+    Jennie海报墙（新沙洞）、城南太平洞（京畿道）不在现有路线附近，见下方单独说明
+  </div>
+
+  <div class="spot-grid">
+    <div class="spot-card">
+      <div class="spot-title">🌆 梨泰院 Itaewon</div>
+      <div class="spot-nav">导航：<a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Urban+Cliff+Itaewon+Seoul" target="_blank" rel="noopener">Urban Cliff 咖啡厅</a></div>
+      <div class="spot-desc">梨泰院等一场日落，是最浪漫的事</div>
+      <div class="day-rec">✅ 已排入 Day 4</div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-title">🏘️ 城南太平洞</div>
+      <div class="spot-nav">导航：<a class="place-link" href="https://www.google.com/maps/search/?api=1&query=%EA%B2%BD%EA%B8%B0%EB%8F%84+%EC%84%B1%EB%82%A8%EC%8B%9C+%EC%88%98%EC%A0%95%EA%B5%AC+%ED%83%9C%ED%8F%89%EB%8F%99+4541" target="_blank" rel="noopener">경기도 성남시 수정구 태평동 4541번지</a></div>
+      <div class="spot-desc">高低错落的彩色房屋像乐高积木般堆叠，需用长焦镜头拍摄，位于京畿道城南市，不在首尔市区内</div>
+      <div class="day-rec" style="background:var(--gray);">⚠️ 未排入，距离较远需额外1-2小时车程，建议只在时间充裕/愿意放弃其他行程时才加入</div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-title">🏖️ 束草海水浴场 Sokcho Beach</div>
+      <div class="spot-nav">导航：<a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Sokcho+Beach+Gangwon-do" target="_blank" rel="noopener">속초해수욕장</a></div>
+      <div class="spot-desc">沙滩上有ㅅㅊ字母装置、海豚雕塑、巨型相框等打卡点，背后是松林步道；旁边就是束草观光水产市场（鱿鱼血肠、닭강정）和영금정灯塔观景台（能同时看到海和雪岳山），冬天海水清澈但不建议下水，走走拍照、吃海鲜刚好</div>
+      <div class="day-rec" style="background:var(--gray);">⚠️ 未排入，束草在江原道东海岸，离首尔约2-2.5小时车程，比Day 3的Vivaldi Park（洪川）还要再往东北多开约1.5小时，现有行程排不进去；如果想去，建议把Day 3整天改成"束草+雪岳山"一日游（放弃滑雪），或额外加一天专门去</div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-title">🗼 乐天塔 Lotte Tower</div>
+      <div class="spot-nav">导航：<a class="place-link" href="https://www.google.com/maps/search/?api=1&query=%EC%95%84%EB%B2%A1+%EC%91%A4%EC%95%84+Avec+Soin+Seoul" target="_blank" rel="noopener">아벡 쑤아 (Avec Soin)</a></div>
+      <div class="spot-desc">电线交错的小巷配上高耸的乐天塔，形成巨大反差感的取景点</div>
+      <div class="day-rec">✅ 已排入 Day 7</div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-title">💄 Jennie海报墙</div>
+      <div class="spot-nav">导航：<a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Tamburins+Sinsa+Flagship+Store+Seoul" target="_blank" rel="noopener">Tamburins 탬버린즈 신사 플래그십스토어</a></div>
+      <div class="spot-desc">Jennie海报墙太火了，来韩必拍打卡点</div>
+      <div class="day-rec" style="background:var(--gray);">⚠️ 未排入，在新沙洞（江南区），离其他行程都要过江约25-30分钟，若想去建议插在 Day 4 上午，弘大行程往后顺延</div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-title">🏔️ 仁王山浪漫便利店</div>
+      <div class="spot-nav">导航：<a class="place-link" href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8+%EC%A2%85%EB%A1%9C%EA%B5%AC+%EC%9D%B8%EC%99%95%EC%82%B0%EA%B8%B8+29" target="_blank" rel="noopener">서울 종로구 인왕산길 29</a></div>
+      <div class="spot-desc">首尔也有自己的浪漫山下便利店取景点（在仁王山，不是南山塔，两者是不同地方）</div>
+      <div class="day-rec">建议插入 Day 2</div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-title">🌇 Seoul灯牌</div>
+      <div class="spot-nav">导航：<a class="place-link" href="https://www.google.com/maps/search/?api=1&query=%EC%86%A1%ED%8C%8C%EB%8F%99+48-7+YES%EB%B9%8C%EB%94%A9" target="_blank" rel="noopener">송파동 48-7, YES BUILDING 6층</a></div>
+      <div class="spot-desc">首尔地标咖啡厅，日落时分氛围感绝了</div>
+      <div class="day-rec">✅ 已排入 Day 7</div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-title">🎨 明洞漫画村</div>
+      <div class="spot-nav">导航：<a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Myeongdong+Station+Exit+3+Seoul" target="_blank" rel="noopener">明洞地铁站3号口左手50米</a></div>
+      <div class="spot-desc">浪漫的漫画涂鸦墙，背后就是南山塔，一个转身就有惊喜</div>
+      <div class="day-rec">✅ 已排入 Day 2</div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-title">🏯 景福宫</div>
+      <div class="spot-nav">导航：<a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Gyeongbokgung+Palace" target="_blank" rel="noopener">景福宫</a></div>
+      <div class="spot-desc">可以光化门进、神武门出，不走冤枉路</div>
+      <div class="day-rec">✅ 已排入 Day 2</div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-title">🏘️ 北村韩屋村</div>
+      <div class="spot-nav">导航：<a class="place-link" href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C+%EC%A2%85%EB%A1%9C%EA%B5%AC+%EA%B0%80%ED%9A%8C%EB%8F%99+31-78" target="_blank" rel="noopener">서울특별시 종로구 가회동 31-78</a></div>
+      <div class="spot-desc">韩式风格街道，适合穿韩服拍照</div>
+      <div class="day-rec">✅ 已排入 Day 2</div>
+    </div>
+  </div>
+
+  <div id="busan-stay"></div>
+  <h2 class="section-title">🏨 釜山住宿推荐（釜山镇区・西面，近地铁）</h2>
+
+  <div class="mini-route">
+    <strong>为什么选西面(서면)</strong>
+    西面（Seomyeon）位于釜山镇区（부산진구），是釜山1号线和2号线的换乘大站，去海云台、甘川文化村、南浦洞/BIFF广场、KTX釜山站都很方便；周边吃喝购物选择也最多，适合作为Day 5-7在釜山的落脚点。
+  </div>
+
+  <div class="spot-grid">
+    <div class="spot-card">
+      <div class="spot-title">💰 经济型</div>
+      <div class="spot-nav"><a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Ibis+Ambassador+Busan+City+Centre" target="_blank" rel="noopener">宜必思安波酒店 釜山市中心店</a> · <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Dublin+Hotel+Seomyeon+Busan" target="_blank" rel="noopener">Dublin Hotel</a></div>
+      <div class="spot-desc">距西面站步行约5分钟，房间干净整洁，性价比高，适合家庭多住几晚</div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-title">🛏️ 中档</div>
+      <div class="spot-nav"><a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Toyoko+Inn+Busan+Seomyeon" target="_blank" rel="noopener">Toyoko Inn 釜山西面店</a> · <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Sotetsu+Suite+Busan+Seomyeon" target="_blank" rel="noopener">Sotetsu Suite 釜山西面</a></div>
+      <div class="spot-desc">就在西面商圈核心，出门就是餐厅、便利店和地铁站，适合早出晚归的行程</div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-title">✨ 高档</div>
+      <div class="spot-nav"><a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Lotte+Hotel+Busan+Seomyeon" target="_blank" rel="noopener">乐天酒店 釜山（西面）</a> · <a class="place-link" href="https://www.google.com/maps/search/?api=1&query=Solaria+Nishitetsu+Hotel+Busan" target="_blank" rel="noopener">Solaria西铁酒店 釜山</a></div>
+      <div class="spot-desc">5星级设施，室内外泳池、健身房、桑拿一应俱全，家庭出游想舒服一点可以选这类</div>
+    </div>
+  </div>
+
+  <div id="shopping-list"></div>
+  <h2 class="section-title">💰 国内很贵，韩国尊嘟很便宜</h2>
+
+  <div class="spot-grid">
+    <div class="spot-card">
+      <div class="spot-title">🌟 OliveYoung</div>
+      <div class="spot-desc">韩国美妆&生活好物集合地，明洞店最大最全！韩妆、个护、零食一站式购齐，带护照结账满3万韩元直接现场退税，省心到飞起～</div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-title">🌟 GM墨镜</div>
+      <div class="spot-desc">韩国本土潮牌，款式多到挑花眼，免税店叠加返点后千元出头就能拿下，比国内专柜便宜近一半</div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-title">🌟 MLB棒球帽</div>
+      <div class="spot-desc">国内两三百的帽子，韩国免税店只要1百左右！85折金卡+返点双重折扣，性价比炸裂，人手两三顶不夸张～</div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-title">🌟 阿迪达斯</div>
+      <div class="spot-desc">明洞旗舰店款式多到爆，还有DIY定制款！Samba等热门鞋款六百出头就能入手，颜色任选，国内根本抢不到～</div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-title">🌟 佳能相机</div>
+      <div class="spot-desc">热门型号（如R50、富士XT30）国内断货王，韩国不仅现货充足，价格还比国内低10%-20%，摄影党狂喜！</div>
+    </div>
+    <div class="spot-card">
+      <div class="spot-title">🌟 奢侈品</div>
+      <div class="spot-desc">MCM、巴黎世家、香奈儿等大牌，免税店叠加金卡+返点，直接比国内便宜15%-40%，买个包省出机票钱不是梦！</div>
+    </div>
+  </div>
+
+  <div class="mini-route" style="margin-top:20px;">
+    <strong>📢 退税攻略</strong>
+    <b>现场退税：</b>OliveYoung等连锁店，单笔满3万韩元，结账时出示护照，直接扣税，付的钱就是退税后价格，随买随拿～<br><br>
+    <b>免税店购物：</b>乐天、新罗、新世界等免税店，标价已扣税，无需机场退税！韩国本土品牌（如MLB、FILA）可直接带走，国际品牌（如LV、香奈儿）需回国当天机场提货～<br><br>
+    <b>自行退税：</b>普通门店购物时问店员是否退税，可退的话会给你退税单，回国前在机场按步骤操作：扫护照→值机托运→出境安检→退税点领钱，超简单～
+  </div>
+
+</div>
+
+<footer>
+  Made for the family trip · Seoul (3 days) → Busan (2.5 days) · adjust freely as plans firm up
+</footer>
+
+</div>
+
+<script>
+// Sidebar smooth scroll + scrollspy
+const navLinks = document.querySelectorAll('.sidebar a[data-target]');
+navLinks.forEach(link=>{
+  link.addEventListener('click', function(e){
+    e.preventDefault();
+    const el = document.getElementById(this.dataset.target);
+    if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+});
+
+const sections = Array.from(navLinks).map(l=>document.getElementById(l.dataset.target)).filter(Boolean);
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const id = entry.target.id;
+      navLinks.forEach(l=>l.classList.toggle('active', l.dataset.target === id));
+    }
+  });
+}, {rootMargin:'-40% 0px -50% 0px', threshold:0});
+sections.forEach(s=>observer.observe(s));
+</script>
+
+<script>
+const weatherCodes = {
+  0:"Clear sky",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",
+  45:"Fog",48:"Rime fog",
+  51:"Light drizzle",53:"Drizzle",55:"Dense drizzle",
+  56:"Freezing drizzle",57:"Freezing drizzle",
+  61:"Light rain",63:"Rain",65:"Heavy rain",
+  66:"Freezing rain",67:"Freezing rain",
+  71:"Light snow",73:"Snow",75:"Heavy snow",77:"Snow grains",
+  80:"Light showers",81:"Showers",82:"Heavy showers",
+  85:"Light snow showers",86:"Snow showers",
+  95:"Thunderstorm",96:"Thunderstorm w/ hail",99:"Thunderstorm w/ hail"
+};
+
+async function loadWeather(tempId, metaId, lat, lon){
+  try{
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&timezone=Asia%2FSeoul`;
+    const res = await fetch(url);
+    const data = await res.json();
+    const cw = data.current_weather;
+    const desc = weatherCodes[cw.weathercode] || "—";
+    document.getElementById(tempId).textContent = `${Math.round(cw.temperature)}°C`;
+    document.getElementById(metaId).textContent = `${desc} · wind ${Math.round(cw.windspeed)} km/h · as of ${cw.time.replace("T"," ")} (local time)`;
+  }catch(e){
+    document.getElementById(tempId).textContent = "—";
+    document.getElementById(metaId).textContent = "Live weather unavailable right now — check a forecast app instead.";
+  }
+}
+
+loadWeather("seoul-temp","seoul-meta", 37.5665, 126.9780);
+loadWeather("busan-temp","busan-meta", 35.1796, 129.0756);
+</script>
+
+</body>
+</html>
